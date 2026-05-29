@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listening Activity - Her Deepest Secret</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; color: #333; line-height: 1.6; }
+        .container { max-width: 750px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #7f8c8d; font-style: italic; margin-bottom: 25px; }
+        .instructions { background: #e8f4f8; padding: 15px; border-radius: 6px; margin-bottom: 25px; border-left: 5px solid #2980b9; }
+        .audio-player { text-align: center; margin: 20px 0; background: #f8f9fa; padding: 15px; border-radius: 6px; border: 1px solid #ddd; }
+        audio { width: 100%; max-width: 500px; }
+        .story-text { font-size: 16px; text-align: justify; background: #fff; padding: 20px; border: 1px solid #eee; border-radius: 6px; }
+        .blank { width: 110px; padding: 4px 8px; font-size: 15px; border: 1px solid #ccc; border-radius: 4px; text-align: center; font-weight: bold; color: #2c3e50; background: #fffde7; }
+        .blank:focus { border-color: #2980b9; outline: none; background: #fff; }
+        button { display: block; width: 100%; padding: 15px; background: #27ae60; color: white; border: none; font-size: 18px; border-radius: 4px; cursor: pointer; margin-top: 30px; font-weight: bold; }
+        button:hover { background: #219150; }
+        .correct { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724; }
+        .wrong { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; }
+        #result-message { display: none; text-align: center; font-size: 20px; font-weight: bold; margin-top: 20px; padding: 15px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Listening Practice: Her Deepest Secret</h1>
+    <div class="subtitle">A Story for Learners of English at A2 Level</div>
+    
+    <div class="instructions">
+        <strong>Instructions:</strong> Click play to listen to the audio. Fill in the missing words in the blanks as you listen.
+    </div>
+
+    <div class="audio-player">
+        <p style="margin-top: 0; font-weight: bold; color: #555;">🎵 Audio Track:</p>
+        <audio controls src="secret.mp3"></audio>
+    </div>
+
+    <div class="story-text">
+        <p>“There’s something unusual <input type="text" class="blank" data-answer="about"> this painting,” <input type="text" class="blank" data-answer="said"> the tour guide. “Can you see what it is?”</p>
+        
+        <p>The tourists looked closely. Behind them, other tourists <input type="text" class="blank" data-answer="walked"> around the busy museum.</p>
+        
+        <p>“It’s the paint. It’s thick,” a woman said, loudly. She was wearing <input type="text" class="blank" data-answer="sunglasses"> and a large hat.</p>
+        
+        <p>“It’s an oil <input type="text" class="blank" data-answer="painting">,” said the tour guide. “That’s normal.”</p>
+        
+        <p>“It’s not realistic. The colours are dull.”</p>
+        
+        <p>“It’s over three hundred years old. And you’re wearing sunglasses, madam.”</p>
+        
+        <p>(...) [Lewis explaining the room]</p>
+        
+        <p>“Why do you think she liked to travel?” the tour guide asked Lewis.</p>
+        
+        <p>“The style of the room is European. But look <input type="text" class="blank" data-answer="around">. The rug is Indian. That ornament is <input type="text" class="blank" data-answer="from"> Peru, I think. And the mirror looks —”</p>
+        
+        <p>“Do as you’re told, Lewis!” said the mother, closing her handbag. “We’re leaving.”</p>
+        
+        <p>After Lewis and his mother had <input type="text" class="blank" data-answer="left">, a man asked, “But what was the secret?”</p>
+        
+        <p>“Look <input type="text" class="blank" data-answer="in"> the corner.”</p>
+        
+        <p>“Are those… children’s toys?”</p>
+        
+        <p>(...) [The Plot Twist]</p>
+        
+        <p>“But Father hated living in secret! He wanted people to understand you! That’s why he painted you realistically – without a reflection in the <input type="text" class="blank" data-answer="mirror">!”</p>
+    </div>
+
+    <button onclick="checkAnswers()">Check My Answers</button>
+    
+    <div id="result-message"></div>
+</div>
+
+<script>
+    function checkAnswers() {
+        const blanks = document.querySelectorAll('.blank');
+        let correctCount = 0;
+        let totalBlanks = blanks.length;
+
+        blanks.forEach(input => {
+            let studentAnswer = input.value.trim().toLowerCase();
+            let correctAnswer = input.getAttribute('data-answer').toLowerCase();
+
+            if (studentAnswer === correctAnswer) {
+                correctCount++;
+                input.classList.remove('wrong');
+                input.classList.add('correct');
+            } else {
+                input.classList.remove('correct');
+                input.classList.add('wrong');
+            }
+        });
+
+        const resultDiv = document.getElementById('result-message');
+        resultDiv.style.display = 'block';
+        
+        if (correctCount === totalBlanks) {
+            resultDiv.style.backgroundColor = '#d4edda';
+            resultDiv.style.color = '#155724';
+            resultDiv.innerHTML = `🎉 Perfect! You got ${correctCount} out of ${totalBlanks} correct! Exceptional listening skills!`;
+        } else {
+            resultDiv.style.backgroundColor = '#fff3cd';
+            resultDiv.style.color = '#856404';
+            resultDiv.innerHTML = `📝 You got ${correctCount} out of ${totalBlanks} correct. Look at the red fields and try again!`;
+        }
+        
+        resultDiv.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
